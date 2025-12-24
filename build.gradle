@@ -39,7 +39,6 @@ dependencies {
 	runtimeOnly 'org.mariadb:r2dbc-mariadb'
 	runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
 
-	//testImplementation 'org.springframework.boot:spring-boot-starter-data-r2dbc-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
