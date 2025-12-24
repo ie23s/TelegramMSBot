@@ -35,11 +35,13 @@ dependencies {
 	// Telegram Bots Java (official project) - modular artifacts (Oct 2025)
 	implementation 'org.telegram:telegrambots-meta:9.2.0'
 	implementation 'org.telegram:telegrambots-client:9.2.0'
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.8.1'
 
 	runtimeOnly 'org.mariadb:r2dbc-mariadb'
 	runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
 
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
 
 dependencyManagement {
