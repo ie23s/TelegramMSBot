@@ -2,11 +2,13 @@ plugins {
 	id 'java'
 	id 'org.springframework.boot' version '3.5.9'
 	id 'io.spring.dependency-management' version '1.1.7'
+	id 'maven-publish'
 }
 
 group = 'com.ie23s.telegram'
-version = '0.0.1-SNAPSHOT'
-description = 'Demo project for Spring Boot'
+version = "1.0.${System.getenv("BUILD_NUMBER") ?: "local"}-" +
+		"${if(System.getenv("BRANCH_NAME") != null && System.getenv("BRANCH_NAME").equalsIgnoreCase("main")) return "RELEASE" else return "SNAPSHOT"}"
+
 
 java {
 	toolchain {
@@ -49,4 +51,28 @@ dependencyManagement {
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+
+publishing {
+	publications {
+		mavenJava(MavenPublication) {
+			from components.java
+			artifact tasks.bootJar
+		}
+	}
+
+	repositories {
+		maven {
+			url = uri(
+					version.endsWith("SNAPSHOT") ?
+							"https://maven.ie23s.com/snapshots" :
+							"https://maven.ie23s.com/releases"
+			)
+			credentials {
+				username = System.getenv("reposiliteUsername") ?: ""
+				password = System.getenv("reposilitePassword") ?: ""
+			}
+		}
+	}
 }
