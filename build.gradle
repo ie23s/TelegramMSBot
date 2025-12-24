@@ -7,15 +7,30 @@ plugins {
 
 group = 'com.ie23s.telegram'
 
-def buildNumber = System.getenv('BUILD_NUMBER') ?: 'local'
-def branchRaw = (System.getenv('BRANCH_NAME') ?: '').trim()
-def branch = branchRaw.toLowerCase()
+
+def env = System.getenv()
+
+def buildNumber = env.BUILD_NUMBER ?: 'local'
+
+def branchRaw =
+		env.BRANCH_NAME ?:
+				env.GIT_LOCAL_BRANCH ?:
+						env.GIT_BRANCH ?:
+								env.gitlabBranch ?:
+										env.gitlabSourceBranch ?:
+												''
+
+def branch = branchRaw.trim().toLowerCase()
 
 def isMain =
 		branch == 'main' ||
+				branch == 'origin/main' ||
 				branch.endsWith('/main') ||          // origin/main, refs/heads/main
+				branch == 'refs/heads/main' ||
 				branch == 'master' ||
-				branch.endsWith('/master')
+				branch == 'origin/master' ||
+				branch.endsWith('/master') ||
+				branch == 'refs/heads/master'
 
 def channel = isMain ? 'RELEASE' : 'SNAPSHOT'
 
