@@ -6,9 +6,20 @@ plugins {
 }
 
 group = 'com.ie23s.telegram'
-version = "1.0.${System.getenv("BUILD_NUMBER") ?: "local"}-" +
-		"${if(System.getenv("BRANCH_NAME") != null && System.getenv("BRANCH_NAME").equalsIgnoreCase("main")) return "RELEASE" else return "SNAPSHOT"}"
 
+def buildNumber = System.getenv('BUILD_NUMBER') ?: 'local'
+def branchRaw = (System.getenv('BRANCH_NAME') ?: '').trim()
+def branch = branchRaw.toLowerCase()
+
+def isMain =
+		branch == 'main' ||
+				branch.endsWith('/main') ||          // origin/main, refs/heads/main
+				branch == 'master' ||
+				branch.endsWith('/master')
+
+def channel = isMain ? 'RELEASE' : 'SNAPSHOT'
+
+version = "1.0.${buildNumber}-${channel}"
 
 java {
 	toolchain {
