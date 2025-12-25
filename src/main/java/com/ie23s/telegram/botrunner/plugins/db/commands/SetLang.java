@@ -13,8 +13,6 @@ import org.telegram.telegrambots.meta.api.methods.ParseMode;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.generics.TelegramClient;
 
-import java.util.ArrayList;
-
 public class SetLang extends ACommandRunner {
 
     private final ChatService chatService;
@@ -35,21 +33,21 @@ public class SetLang extends ACommandRunner {
         String message = null;
 
         String newLangCode = null;
-        if(getParsed().args.isEmpty()) {
+        if (getParsed().args.isEmpty()) {
             message = lang.t(langCode, "db.no_lang", String.join(",", langCodes));
         } else {
 
-            for (String lc:
+            for (String lc :
                     langCodes) {
-                if(getParsed().args.get(0).equalsIgnoreCase(lc)) {
+                if (getParsed().args.get(0).equalsIgnoreCase(lc)) {
                     newLangCode = lc.toLowerCase();
                     break;
                 }
             }
         }
 
-        if(message == null) {
-            if(newLangCode == null) {
+        if (message == null) {
+            if (newLangCode == null) {
                 message = lang.t(langCode, "db.lang_not_found", getParsed().args.get(0),
                         String.join(", ", langCodes));
             } else {

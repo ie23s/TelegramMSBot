@@ -1,7 +1,6 @@
 package com.ie23s.telegram.botrunner.plugins.db.listeners;
 
 import com.ie23s.telegram.botrunner.events.TelegramMessageReceivedEvent;
-import com.ie23s.telegram.botrunner.events.TelegramUpdateReceivedEvent;
 import com.ie23s.telegram.botrunner.plugins.db.repositories.ChatRepository;
 import com.ie23s.telegram.botrunner.plugins.db.repositories.ChatUserRepository;
 import org.apache.logging.log4j.LogManager;
@@ -9,7 +8,6 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-import reactor.core.publisher.Mono;
 
 import java.time.LocalDateTime;
 

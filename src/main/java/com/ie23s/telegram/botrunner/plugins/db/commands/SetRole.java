@@ -4,9 +4,7 @@ package com.ie23s.telegram.botrunner.plugins.db.commands;
 import com.ie23s.telegram.botrunner.plugins.commands.entities.ACommandRunner;
 import com.ie23s.telegram.botrunner.plugins.commands.entities.RegisteredCommand;
 import com.ie23s.telegram.botrunner.plugins.commands.utils.CmdParser;
-import com.ie23s.telegram.botrunner.plugins.db.entities.Chat;
 import com.ie23s.telegram.botrunner.plugins.db.entities.ChatUser;
-import com.ie23s.telegram.botrunner.plugins.db.entities.ChatUserParam;
 import com.ie23s.telegram.botrunner.plugins.db.entities.MessageData;
 import com.ie23s.telegram.botrunner.plugins.db.services.ChatUserParamsService;
 import com.ie23s.telegram.botrunner.plugins.db.services.ChatUserService;
@@ -23,7 +21,7 @@ public class SetRole extends ACommandRunner {
     private final LangService lang;
 
     public SetRole(RegisteredCommand command, CmdParser.Parsed parsed, MessageData messageData,
-                     TelegramClient telegramClient) {
+                   TelegramClient telegramClient) {
         super(command, parsed, messageData, telegramClient);
         this.chatUserService = command.context().getBean(ChatUserService.class);
         this.chatUserParamsService = command.context().getBean(ChatUserParamsService.class);
@@ -46,14 +44,14 @@ public class SetRole extends ACommandRunner {
         ChatUser user = null;
 
         if (message == null && getMessageData().getMessage().isReply()) {
-            if(getMessageData().getMessage().getReplyToMessage().getFrom().getIsBot()) {
+            if (getMessageData().getMessage().getReplyToMessage().getFrom().getIsBot()) {
                 message = lang.t(langCode, "db.bot_restricted");
             } else {
                 long userId = getMessageData().getMessage().getReplyToMessage().getFrom().getId();
                 user = chatUserService.get(getMessageData().getChat().getChatId(), userId).block();
             }
         }
-        if(user != null) {
+        if (user != null) {
             if (!getParsed().args.get(0).equals("user")) {
                 message = lang.t(langCode, "db.user_set_user");
                 user.getParam("db.role").setParam("user");

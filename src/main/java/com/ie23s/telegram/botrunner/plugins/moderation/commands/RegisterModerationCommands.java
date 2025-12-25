@@ -1,6 +1,5 @@
 package com.ie23s.telegram.botrunner.plugins.moderation.commands;
 
-import com.ie23s.telegram.botrunner.plugins.commands.commnds.Ping;
 import com.ie23s.telegram.botrunner.plugins.commands.entities.Command;
 import com.ie23s.telegram.botrunner.plugins.commands.events.CommandRegistrationEvent;
 import com.ie23s.telegram.botrunner.plugins.permissions.entities.Permission;

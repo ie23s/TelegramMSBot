@@ -14,8 +14,6 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.objects.message.Message;
 
-import java.util.HashMap;
-
 @Component
 public class MessageToListener {
 

@@ -6,14 +6,13 @@ import org.telegram.telegrambots.meta.api.objects.chat.Chat;
 import java.util.concurrent.ScheduledFuture;
 
 public class Transcription {
+    private final MessageData messageData;
     private Chat chat;
     private int messageId;
     private long senderId;
     private int sentMessageId;
     private int duration;
     private TranscriptionType type;
-    private final MessageData messageData;
-
     private long startTime;
 
     private String transcription;

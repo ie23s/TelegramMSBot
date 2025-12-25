@@ -46,7 +46,7 @@ public class Moderate extends ACommandRunner {
         ChatUser user = null;
 
         if (message == null && getMessageData().getMessage().isReply()) {
-            if(getMessageData().getMessage().getReplyToMessage().getFrom().getIsBot()) {
+            if (getMessageData().getMessage().getReplyToMessage().getFrom().getIsBot()) {
                 message = lang.t(langCode, "moderation.bot_cannot_block");
             } else {
                 long userId = getMessageData().getMessage().getReplyToMessage().getFrom().getId();

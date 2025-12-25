@@ -26,13 +26,13 @@ public class ChatService {
         Objects.requireNonNull(chat.getChatId(), "chatId is null");
 
         return repo.updateAll(
-                        chat.getChatId(),
-                        chat.getName(),
-                        chat.getType(),
-                        chat.getLastMessage(),
-                        chat.getModeration(),
-                        chat.getLang()
-                );
+                chat.getChatId(),
+                chat.getName(),
+                chat.getType(),
+                chat.getLastMessage(),
+                chat.getModeration(),
+                chat.getLang()
+        );
     }
 
     public Mono<Integer> updateParams(Chat chat) {

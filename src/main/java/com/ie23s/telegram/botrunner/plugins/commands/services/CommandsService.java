@@ -32,14 +32,15 @@ public class CommandsService {
         if (!isNeededRunner) {
             throw new Exception("Missing ACommandRunner on " + command.aClass().getName());
         }
+        Class<? extends ACommandRunner> runnerClass = command.aClass().asSubclass(ACommandRunner.class);
 
         commandHashMap.put(command.command().toLowerCase(),
-                new RegisteredCommand(command.command(), command.permission(), (Class<ACommandRunner>) command.aClass(),
+                new RegisteredCommand(command.command(), command.permission(), runnerClass,
                         command.remove(), applicationContext));
         for (String alias :
                 command.aliases()) {
             commandHashMap.put(alias.toLowerCase(),
-                    new RegisteredCommand(alias, command.permission(), (Class<ACommandRunner>) command.aClass(), command.remove(), applicationContext));
+                    new RegisteredCommand(alias, command.permission(), runnerClass, command.remove(), applicationContext));
 
         }
         log.info("Command " + command.command() + " is registered.");

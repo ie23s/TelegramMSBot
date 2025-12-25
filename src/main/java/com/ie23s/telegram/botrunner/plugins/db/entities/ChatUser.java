@@ -147,10 +147,10 @@ public class ChatUser {
     }
 
     public ChatUserParam getParam(String key, Object defaultValue) {
-        if(params == null) {
+        if (params == null) {
             params = new HashMap<>();
         }
-        if(!params.containsKey(key)) {
+        if (!params.containsKey(key)) {
             ChatUserParam chatUserParam = new ChatUserParam(0, getId(), key, String.valueOf(defaultValue));
             params.put(key.toLowerCase(), chatUserParam);
             return chatUserParam;

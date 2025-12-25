@@ -41,8 +41,8 @@ public class TextReceivedEvent {
             return;
         }
 
-        if(event.messageData().getChat().getModeration() == Chat.ModerationTypes.selected
-            && !event.messageData().getChatUser().getParam("moderation.moderated").getBoolean(false)) {
+        if (event.messageData().getChat().getModeration() == Chat.ModerationTypes.selected
+                && !event.messageData().getChatUser().getParam("moderation.moderated").getBoolean(false)) {
             return;
         }
 

@@ -48,12 +48,12 @@ public final class TelegramTextMessageReceivedEvent {
         return isReplayToMessage;
     }
 
-    public void setReplay(String replay) {
-        this.replay = replay;
-    }
-
     public void setReplayToMessage(boolean replayToMessage) {
         isReplayToMessage = replayToMessage;
+    }
+
+    public void setReplay(String replay) {
+        this.replay = replay;
     }
 
     public MessageData messageData() {

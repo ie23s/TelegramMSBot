@@ -21,6 +21,10 @@ public class ChatUserService {
         this.paramsRepo = paramsRepo;
     }
 
+    private static <T> T require(T v, String msg) {
+        return Objects.requireNonNull(v, msg);
+    }
+
     public Mono<ChatUser> get(long chatId, long userId) {
         return repo.findByChatIdAndUserId(chatId, userId)
                 .flatMap(this::attachParams);
@@ -83,9 +87,5 @@ public class ChatUserService {
         String s = nickname.trim();
         if (s.isEmpty()) return null;
         return (s.charAt(0) == '@') ? s.substring(1) : s;
-    }
-
-    private static <T> T require(T v, String msg) {
-        return Objects.requireNonNull(v, msg);
     }
 }

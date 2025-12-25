@@ -7,6 +7,8 @@ public class MessageData {
     private Chat chat;
     private ChatUser chatUser;
 
+    private boolean isRemoved = false;
+
     public Chat getChat() {
         return chat;
     }
@@ -32,5 +34,13 @@ public class MessageData {
     public MessageData setMessage(Message message) {
         this.message = message;
         return this;
+    }
+
+    public boolean isRemoved() {
+        return isRemoved;
+    }
+
+    public void remove() {
+        isRemoved = true;
     }
 }

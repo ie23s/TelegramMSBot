@@ -77,16 +77,17 @@ public class Chat {
         this.moderation = moderation;
     }
 
-    public enum ModerationTypes {
-        all,
-        selected,
-        none
-    }
     public String getLang() {
         return lang;
     }
 
     public void setLang(String lang) {
         this.lang = lang;
+    }
+
+    public enum ModerationTypes {
+        all,
+        selected,
+        none
     }
 }

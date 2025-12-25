@@ -1,6 +1,5 @@
 package com.ie23s.telegram.botrunner.plugins.voicetotext.listeners;
 
-import com.ethlo.time.DateTime;
 import com.ie23s.telegram.botrunner.events.TelegramVideonoteReceivedEvent;
 import com.ie23s.telegram.botrunner.events.TelegramVoiceReceivedEvent;
 import com.ie23s.telegram.botrunner.plugins.openai.services.TranscriptionService;
@@ -28,7 +27,6 @@ import org.telegram.telegrambots.meta.generics.TelegramClient;
 
 import java.time.Duration;
 import java.time.Instant;
-import java.util.Date;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 

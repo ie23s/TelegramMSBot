@@ -64,6 +64,7 @@ public interface ChatUserRepository extends ReactiveCrudRepository<ChatUser, Int
             WHERE chat_id = :chatId AND user_id = :userId
             """)
     Mono<Integer> updateCommonMessage(long chatId, long userId, LocalDateTime lastMessage, String fullName, String username);
+
     @Modifying
     @Query("""
             INSERT INTO chat_users
@@ -87,6 +88,7 @@ public interface ChatUserRepository extends ReactiveCrudRepository<ChatUser, Int
             boolean isActive,
             LocalDateTime firstJoin
     );
+
     // Rare cases
     @Modifying
     @Query("UPDATE chat_users SET is_active = :active WHERE chat_id = :chatId AND user_id = :userId")
@@ -114,19 +116,18 @@ public interface ChatUserRepository extends ReactiveCrudRepository<ChatUser, Int
     Mono<Integer> updateParams(long chatId, Chat.ModerationTypes mode, String lang);
 
 
-
     @Modifying
     @Query("""
-        UPDATE chat_users
-        SET last_message = COALESCE(:lastMessage, last_message),
-            full_name    = COALESCE(:fullName, full_name),
-            username     = COALESCE(:username, username),
-            pseudonym    = COALESCE(:pseudonym, pseudonym),
-            is_active    = COALESCE(:active, is_active),
-            first_join   = COALESCE(:firstJoin, first_join),
-            `count`      = CASE WHEN :incCount THEN `count` + 1 ELSE `count` END
-        WHERE chat_id = :chatId AND user_id = :userId
-        """)
+            UPDATE chat_users
+            SET last_message = COALESCE(:lastMessage, last_message),
+                full_name    = COALESCE(:fullName, full_name),
+                username     = COALESCE(:username, username),
+                pseudonym    = COALESCE(:pseudonym, pseudonym),
+                is_active    = COALESCE(:active, is_active),
+                first_join   = COALESCE(:firstJoin, first_join),
+                `count`      = CASE WHEN :incCount THEN `count` + 1 ELSE `count` END
+            WHERE chat_id = :chatId AND user_id = :userId
+            """)
     Mono<Integer> updateOptional(
             long chatId,
             long userId,

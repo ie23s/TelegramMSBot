@@ -1,6 +1,5 @@
 package com.ie23s.telegram.botrunner.plugins.moderation.listeners;
 
-import com.ie23s.telegram.botrunner.events.TelegramTextMessageReceivedEvent;
 import com.ie23s.telegram.botrunner.plugins.db.entities.Chat;
 import com.ie23s.telegram.botrunner.plugins.db.entities.MessageData;
 import com.ie23s.telegram.botrunner.plugins.openai.moderation.services.ModerationService;
@@ -46,8 +45,8 @@ public class VoiceReceivedEvent {
             return;
         }
 
-        if(messageData.getChat().getModeration() == Chat.ModerationTypes.selected
-            && !messageData.getChatUser().getParam("moderation.moderated").getBoolean(false)) {
+        if (messageData.getChat().getModeration() == Chat.ModerationTypes.selected
+                && !messageData.getChatUser().getParam("moderation.moderated").getBoolean(false)) {
             return;
         }
 

@@ -46,7 +46,7 @@ public class Unmoderate extends ACommandRunner {
 
 
         if (message == null && getMessageData().getMessage().isReply()) {
-            if(getMessageData().getMessage().getReplyToMessage().getFrom().getIsBot()) {
+            if (getMessageData().getMessage().getReplyToMessage().getFrom().getIsBot()) {
                 message = lang.t(langCode, "moderation.bot_cannot_unblock");
             } else {
                 long userId = getMessageData().getMessage().getReplyToMessage().getFrom().getId();

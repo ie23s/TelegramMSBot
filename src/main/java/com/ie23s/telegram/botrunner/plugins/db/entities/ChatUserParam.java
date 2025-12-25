@@ -19,7 +19,8 @@ public class ChatUserParam {
     @Column("value")
     private String value;
 
-    public ChatUserParam() {}
+    public ChatUserParam() {
+    }
 
     public ChatUserParam(Integer id, Integer chatUserId, String param, String value) {
         this.id = id;
@@ -28,15 +29,37 @@ public class ChatUserParam {
         this.value = value;
     }
 
-    public Integer getId() { return id; }
-    public Integer getChatUserId() { return chatUserId; }
-    public String getParam() { return param; }
-    public String getValue() { return value; }
+    public Integer getId() {
+        return id;
+    }
 
-    public void setId(Integer id) { this.id = id; }
-    public void setChatUserId(Integer chatUserId) { this.chatUserId = chatUserId; }
-    public void setParam(String param) { this.param = param; }
-    public void setValue(Object value) { this.value = String.valueOf(value); }
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public Integer getChatUserId() {
+        return chatUserId;
+    }
+
+    public void setChatUserId(Integer chatUserId) {
+        this.chatUserId = chatUserId;
+    }
+
+    public String getParam() {
+        return param;
+    }
+
+    public void setParam(String param) {
+        this.param = param;
+    }
+
+    public String getValue() {
+        return value;
+    }
+
+    public void setValue(Object value) {
+        this.value = String.valueOf(value);
+    }
 
     // --- getters with default -> update this.value ---
 
