@@ -46,8 +46,12 @@ public class CommandReceivedEvent {
         log.debug(commandsService.findCommand(event.text().toLowerCase().trim()));
 
         event.cancel();
+
         //TODO message
-        if (event.messageData().getChatUser().getParam("db.role", "user").getString().equalsIgnoreCase("user"))
+        if (!event.messageData().getChatUser().getParam("chat.db.role", "user").getString()
+                .equalsIgnoreCase("admin")
+                && !event.messageData().getChatUser().getParam("global.role", "user").getString()
+                .equalsIgnoreCase("owner"))
             return;
 
         RegisteredCommand registeredCommand = commandsService.findCommand(parsed.command);

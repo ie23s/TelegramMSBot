@@ -9,6 +9,8 @@ import com.ie23s.telegram.botrunner.plugins.db.entities.MessageData;
 import com.ie23s.telegram.botrunner.plugins.db.services.ChatService;
 import com.ie23s.telegram.botrunner.plugins.db.services.ChatUserService;
 import com.ie23s.telegram.botrunner.utils.AsyncEventPublisher;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -20,6 +22,8 @@ public class MessageToListener {
     private final AsyncEventPublisher publisher;
     private final ChatService chatService;
     private final ChatUserService chatUserService;
+
+    private final Logger log = LogManager.getLogger();
 
     public MessageToListener(
             AsyncEventPublisher publisher,
@@ -54,6 +58,7 @@ public class MessageToListener {
                 .get(msg.getChatId(), msg.getFrom().getId())
                 .block();
         if (cu == null) throw new IllegalStateException("chatUser not found");
+
         return cu;
     }
 

@@ -1,8 +1,9 @@
+// File: listeners/TextMessageListener.java
 package com.ie23s.telegram.botrunner.plugins.db.listeners;
 
 import com.ie23s.telegram.botrunner.events.TelegramMessageReceivedEvent;
 import com.ie23s.telegram.botrunner.plugins.db.repositories.ChatRepository;
-import com.ie23s.telegram.botrunner.plugins.db.repositories.ChatUserRepository;
+import com.ie23s.telegram.botrunner.plugins.db.services.ChatUserService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.context.event.EventListener;
@@ -15,11 +16,11 @@ import java.time.LocalDateTime;
 public class TextMessageListener {
     private final Logger log = LogManager.getLogger();
     private final ChatRepository chatRepository;
-    private final ChatUserRepository chatUserRepository;
+    private final ChatUserService chatUserService;
 
-    public TextMessageListener(ChatRepository chatRepository, ChatUserRepository chatUserRepository) {
+    public TextMessageListener(ChatRepository chatRepository, ChatUserService chatUserService) {
         this.chatRepository = chatRepository;
-        this.chatUserRepository = chatUserRepository;
+        this.chatUserService = chatUserService;
     }
 
     @Order(0)
@@ -39,13 +40,11 @@ public class TextMessageListener {
                 title += chat.getLastName();
             }
             title = title.trim();
-
         }
+
         chatRepository
                 .upsert(chat.getId(), title, chat.getType(), LocalDateTime.now())
                 .block();
-
-
     }
 
     @Order(1)
@@ -65,15 +64,16 @@ public class TextMessageListener {
         }
         String finalFullName = fullName.trim();
 
-        chatUserRepository.upsertCommonMessage(
+        LocalDateTime now = LocalDateTime.now();
+
+        chatUserService.upsertCommonMessage(
                 chat.getId(),
                 from.getId(),
-                LocalDateTime.now(),
+                now,
                 finalFullName,
                 from.getUserName(),
                 true,
-                LocalDateTime.now()
-        ).then().block();
-
+                now
+        ).block();
     }
 }

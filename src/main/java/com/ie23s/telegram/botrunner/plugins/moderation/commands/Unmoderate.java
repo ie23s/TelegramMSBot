@@ -65,9 +65,9 @@ public class Unmoderate extends ACommandRunner {
             }
         }
 
-        if (message == null) {
-            ChatUserParam moderated = user.getParam("moderation.moderated");
-            ChatUserParam moderationMessage = user.getParam("moderation.message");
+        if (message == null && user != null) {
+            ChatUserParam moderated = (ChatUserParam) user.getParam("chat.moderation.moderated");
+            ChatUserParam moderationMessage = (ChatUserParam) user.getParam("chat.moderation.message");
 
             if (!moderated.getBoolean(false)) {
                 message = lang.t(langCode, "moderation.not_moderated"); // contains %s

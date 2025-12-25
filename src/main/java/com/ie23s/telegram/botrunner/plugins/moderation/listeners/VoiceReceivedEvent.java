@@ -46,14 +46,14 @@ public class VoiceReceivedEvent {
         }
 
         if (messageData.getChat().getModeration() == Chat.ModerationTypes.selected
-                && !messageData.getChatUser().getParam("moderation.moderated").getBoolean(false)) {
+                && !messageData.getChatUser().getParam("chat.moderation.moderated").getBoolean(false)) {
             return;
         }
 
         OpenAiAssistantModerationService.ProfanityCheckResult profanityCheckResult =
                 openAiAssistantModerationService.checkText(event.transcription().getTranscription());
         if (profanityCheckResult.profanity()) {
-            String message = messageData.getChatUser().getParam("moderation.message",
+            String message = messageData.getChatUser().getParam("chat.moderation.message",
                     langService.t(messageData.getChat().getLang(), "moderation.default_message")).getString();
             message = MarkdownUtils.sterilizeMarkdown(message);
             message = message.replace("\\{user\\}", messageData.getChatUser().getMention());

@@ -5,7 +5,7 @@ import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
 @Table("chat_users_params")
-public class ChatUserParam {
+public class ChatUserParam implements IUserParam {
 
     @Id
     private Integer id;

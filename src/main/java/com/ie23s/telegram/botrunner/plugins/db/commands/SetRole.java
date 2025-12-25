@@ -5,6 +5,7 @@ import com.ie23s.telegram.botrunner.plugins.commands.entities.ACommandRunner;
 import com.ie23s.telegram.botrunner.plugins.commands.entities.RegisteredCommand;
 import com.ie23s.telegram.botrunner.plugins.commands.utils.CmdParser;
 import com.ie23s.telegram.botrunner.plugins.db.entities.ChatUser;
+import com.ie23s.telegram.botrunner.plugins.db.entities.ChatUserParam;
 import com.ie23s.telegram.botrunner.plugins.db.entities.MessageData;
 import com.ie23s.telegram.botrunner.plugins.db.services.ChatUserParamsService;
 import com.ie23s.telegram.botrunner.plugins.db.services.ChatUserService;
@@ -54,12 +55,12 @@ public class SetRole extends ACommandRunner {
         if (user != null) {
             if (!getParsed().args.get(0).equals("user")) {
                 message = lang.t(langCode, "db.user_set_user");
-                user.getParam("db.role").setParam("user");
+                user.getParam("chat.db.role").setParam("user");
             } else {
                 message = lang.t(langCode, "db.user_set_admin");
-                user.getParam("db.role").setParam("admin");
+                user.getParam("chat.db.role").setParam("admin");
             }
-            chatUserParamsService.saveOnly(user.getParam("db.role"));
+            chatUserParamsService.saveOnly((ChatUserParam) user.getParam("chat.db.role"));
         }
 
         message = MarkdownUtils.sterilizeMarkdown(message);

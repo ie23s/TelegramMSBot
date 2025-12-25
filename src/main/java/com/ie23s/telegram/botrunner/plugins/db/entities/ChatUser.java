@@ -1,3 +1,4 @@
+// File: entities/ChatUser.java
 package com.ie23s.telegram.botrunner.plugins.db.entities;
 
 import com.ie23s.telegram.botrunner.utils.MarkdownUtils;
@@ -22,13 +23,13 @@ public class ChatUser {
     @Column("user_id")
     private Long userId;
 
-    @Column("username")
+    @Transient
     private String username;
 
     @Column("pseudonym")
     private String pseudonym;
 
-    @Column("full_name")
+    @Transient
     private String fullName;
 
     @Column("is_active")
@@ -44,7 +45,13 @@ public class ChatUser {
     private LocalDateTime lastMessage;
 
     @Transient
+    private int globalCount;
+
+    @Transient
     private HashMap<String, ChatUserParam> params;
+
+    @Transient
+    private HashMap<String, UserParam> userParams;
 
     // Required by Spring Data
     public ChatUser() {
@@ -130,6 +137,14 @@ public class ChatUser {
         this.lastMessage = lastMessage;
     }
 
+    public int getGlobalCount() {
+        return globalCount;
+    }
+
+    public void setGlobalCount(int globalCount) {
+        this.globalCount = globalCount;
+    }
+
     public String getDisplayName() {
         return getPseudonym() == null ? getFullName() : getPseudonym();
     }
@@ -146,20 +161,45 @@ public class ChatUser {
         this.params = params;
     }
 
-    public ChatUserParam getParam(String key, Object defaultValue) {
+    public HashMap<String, UserParam> getUserParams() {
+        return userParams;
+    }
+
+    public void setUserParams(HashMap<String, UserParam> userParams) {
+        this.userParams = userParams;
+    }
+
+    public IUserParam getParam(String key, Object defaultValue) {
+
+        key = key.toLowerCase();
+
         if (params == null) {
             params = new HashMap<>();
         }
-        if (!params.containsKey(key)) {
-            ChatUserParam chatUserParam = new ChatUserParam(0, getId(), key, String.valueOf(defaultValue));
-            params.put(key.toLowerCase(), chatUserParam);
-            return chatUserParam;
+
+        String[] split = key.split("\\.", 2);
+
+        key = split[1];
+        if (split[0].equals("chat")) {
+            if (!params.containsKey(key)) {
+                ChatUserParam chatUserParam = new ChatUserParam(0, getId(), key, String.valueOf(defaultValue));
+                params.put(key.toLowerCase(), chatUserParam);
+                return chatUserParam;
+            }
+            return params.get(key);
+        } else if (split[0].equals("global")) {
+            if (!userParams.containsKey(key)) {
+                UserParam userParam = new UserParam(0, getUserId(), key, String.valueOf(defaultValue));
+                userParams.put(key.toLowerCase(), userParam);
+                return userParam;
+            }
+            return userParams.get(key);
         }
-        return params.get(key);
+
+        return null;
     }
 
-    public ChatUserParam getParam(String key) {
+    public IUserParam getParam(String key) {
         return getParam(key, null);
     }
-
 }

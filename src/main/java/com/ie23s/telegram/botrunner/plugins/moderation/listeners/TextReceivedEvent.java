@@ -42,13 +42,13 @@ public class TextReceivedEvent {
         }
 
         if (event.messageData().getChat().getModeration() == Chat.ModerationTypes.selected
-                && !event.messageData().getChatUser().getParam("moderation.moderated").getBoolean(false)) {
+                && !event.messageData().getChatUser().getParam("chat.moderation.moderated").getBoolean(false)) {
             return;
         }
 
         OpenAiAssistantModerationService.ProfanityCheckResult profanityCheckResult = openAiAssistantModerationService.checkText(event.text());
         if (profanityCheckResult.profanity()) {
-            String message = event.messageData().getChatUser().getParam("moderation.message",
+            String message = event.messageData().getChatUser().getParam("chat.moderation.message",
                     langService.t(event.messageData().getChat().getLang(), "moderation.default_message")).getString();
             message = MarkdownUtils.sterilizeMarkdown(message);
             message = message.replace("\\{user\\}", event.messageData().getChatUser().getMention());
