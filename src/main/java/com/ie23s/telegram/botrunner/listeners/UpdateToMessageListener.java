@@ -1,5 +1,6 @@
 package com.ie23s.telegram.botrunner.listeners;
 
+import com.ie23s.telegram.botrunner.events.TelegramCallbackQueryReceived;
 import com.ie23s.telegram.botrunner.events.TelegramMessageReceivedEvent;
 import com.ie23s.telegram.botrunner.events.TelegramUpdateReceivedEvent;
 import com.ie23s.telegram.botrunner.utils.AsyncEventPublisher;
@@ -18,10 +19,16 @@ public class UpdateToMessageListener {
     @EventListener
     public void onUpdate(TelegramUpdateReceivedEvent event) {
         var update = event.update();
-        if (update == null || !update.hasMessage()) {
+        if (update == null) {
             return;
         }
 
-        publisher.publishAsync(new TelegramMessageReceivedEvent(update.getMessage()));
+        if (update.hasMessage()) {
+            publisher.publishAsync(new TelegramMessageReceivedEvent(update.getMessage()));
+        }
+
+        if (update.hasCallbackQuery()) {
+            publisher.publishAsync(new TelegramCallbackQueryReceived(update.getCallbackQuery()));
+        }
     }
 }

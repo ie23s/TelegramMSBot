@@ -1,7 +1,7 @@
 package com.ie23s.telegram.botrunner.plugins.moderation.listeners;
 
+import com.ie23s.telegram.botrunner.db.entities.Chat;
 import com.ie23s.telegram.botrunner.events.TelegramTextMessageReceivedEvent;
-import com.ie23s.telegram.botrunner.plugins.db.entities.Chat;
 import com.ie23s.telegram.botrunner.plugins.openai.moderation.services.OpenAiAssistantModerationService;
 import com.ie23s.telegram.botrunner.services.LangService;
 import com.ie23s.telegram.botrunner.utils.MarkdownUtils;

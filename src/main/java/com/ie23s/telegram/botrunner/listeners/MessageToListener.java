@@ -1,14 +1,14 @@
 package com.ie23s.telegram.botrunner.listeners;
 
+import com.ie23s.telegram.botrunner.db.entities.Chat;
+import com.ie23s.telegram.botrunner.db.entities.ChatUser;
+import com.ie23s.telegram.botrunner.db.entities.MessageData;
+import com.ie23s.telegram.botrunner.db.services.ChatService;
+import com.ie23s.telegram.botrunner.db.services.ChatUserService;
 import com.ie23s.telegram.botrunner.events.TelegramMessageReceivedEvent;
 import com.ie23s.telegram.botrunner.events.TelegramTextMessageReceivedEvent;
 import com.ie23s.telegram.botrunner.events.TelegramVideonoteReceivedEvent;
 import com.ie23s.telegram.botrunner.events.TelegramVoiceReceivedEvent;
-import com.ie23s.telegram.botrunner.plugins.db.entities.Chat;
-import com.ie23s.telegram.botrunner.plugins.db.entities.ChatUser;
-import com.ie23s.telegram.botrunner.plugins.db.entities.MessageData;
-import com.ie23s.telegram.botrunner.plugins.db.services.ChatService;
-import com.ie23s.telegram.botrunner.plugins.db.services.ChatUserService;
 import com.ie23s.telegram.botrunner.utils.AsyncEventPublisher;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.annotation.Order;

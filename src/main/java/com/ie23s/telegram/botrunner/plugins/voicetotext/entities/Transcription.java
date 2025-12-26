@@ -1,6 +1,6 @@
 package com.ie23s.telegram.botrunner.plugins.voicetotext.entities;
 
-import com.ie23s.telegram.botrunner.plugins.db.entities.MessageData;
+import com.ie23s.telegram.botrunner.db.entities.MessageData;
 import org.telegram.telegrambots.meta.api.objects.chat.Chat;
 
 import java.util.concurrent.ScheduledFuture;

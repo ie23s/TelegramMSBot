@@ -1,11 +1,11 @@
 package com.ie23s.telegram.botrunner.plugins.commands.listeners;
 
+import com.ie23s.telegram.botrunner.db.entities.MessageData;
 import com.ie23s.telegram.botrunner.events.TelegramTextMessageReceivedEvent;
 import com.ie23s.telegram.botrunner.plugins.commands.entities.ACommandRunner;
 import com.ie23s.telegram.botrunner.plugins.commands.entities.RegisteredCommand;
 import com.ie23s.telegram.botrunner.plugins.commands.services.CommandsService;
 import com.ie23s.telegram.botrunner.plugins.commands.utils.CmdParser;
-import com.ie23s.telegram.botrunner.plugins.db.entities.MessageData;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.context.event.EventListener;

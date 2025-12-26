@@ -1,8 +1,8 @@
 plugins {
-	id 'java'
-	id 'org.springframework.boot' version '3.5.9'
-	id 'io.spring.dependency-management' version '1.1.7'
-	id 'maven-publish'
+    id 'java'
+    id 'org.springframework.boot' version '3.5.9'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'maven-publish'
 }
 
 group = 'com.ie23s.telegram'
@@ -13,93 +13,93 @@ def env = System.getenv()
 def buildNumber = env.BUILD_NUMBER ?: 'local'
 
 def branchRaw =
-		env.BRANCH_NAME ?:
-				env.GIT_LOCAL_BRANCH ?:
-						env.GIT_BRANCH ?:
-								env.gitlabBranch ?:
-										env.gitlabSourceBranch ?:
-												''
+        env.BRANCH_NAME ?:
+                env.GIT_LOCAL_BRANCH ?:
+                        env.GIT_BRANCH ?:
+                                env.gitlabBranch ?:
+                                        env.gitlabSourceBranch ?:
+                                                ''
 
 def branch = branchRaw.trim().toLowerCase()
 
 def isMain =
-		branch == 'main' ||
-				branch == 'origin/main' ||
-				branch.endsWith('/main') ||          // origin/main, refs/heads/main
-				branch == 'refs/heads/main' ||
-				branch == 'master' ||
-				branch == 'origin/master' ||
-				branch.endsWith('/master') ||
-				branch == 'refs/heads/master'
+        branch == 'main' ||
+                branch == 'master' ||
+                branch.endsWith('/main') ||
+                branch.endsWith('/master')
 
-def channel = isMain ? 'RELEASE' : 'SNAPSHOT'
+def isSnapshot =
+        branch == 'snapshot' ||
+                branch.endsWith('/snapshot')
+
+def channel = isMain ? 'RELEASE' : (isSnapshot ? 'SNAPSHOT' : 'BUILD')
 
 version = "1.0.${buildNumber}-${channel}"
 
 java {
-	toolchain {
-		languageVersion = JavaLanguageVersion.of(17)
-	}
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
 }
 
 repositories {
-	mavenCentral()
+    mavenCentral()
 }
 
 ext {
-	set('springAiVersion', "1.1.2")
+    set('springAiVersion', "1.1.2")
 }
 
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-web'
-	implementation 'org.springframework:spring-context'
-	implementation 'org.springframework.ai:spring-ai-starter-model-openai'
-	implementation 'org.springframework.boot:spring-boot-starter-data-r2dbc'
-	implementation 'org.flywaydb:flyway-core'
-	implementation 'org.flywaydb:flyway-mysql'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework:spring-context'
+    implementation 'org.springframework.ai:spring-ai-starter-model-openai'
+    implementation 'org.springframework.boot:spring-boot-starter-data-r2dbc'
+    implementation 'org.flywaydb:flyway-core'
+    implementation 'org.flywaydb:flyway-mysql'
 
-	// Telegram Bots Java (official project) - modular artifacts (Oct 2025)
-	implementation 'org.telegram:telegrambots-meta:9.2.0'
-	implementation 'org.telegram:telegrambots-client:9.2.0'
-	testImplementation 'org.junit.jupiter:junit-jupiter:5.8.1'
+    // Telegram Bots Java (official project) - modular artifacts (Oct 2025)
+    implementation 'org.telegram:telegrambots-meta:9.2.0'
+    implementation 'org.telegram:telegrambots-client:9.2.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.8.1'
 
-	runtimeOnly 'org.mariadb:r2dbc-mariadb'
-	runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
+    runtimeOnly 'org.mariadb:r2dbc-mariadb'
+    runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
 
-	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
 
 dependencyManagement {
-	imports {
-		mavenBom "org.springframework.ai:spring-ai-bom:${springAiVersion}"
-	}
+    imports {
+        mavenBom "org.springframework.ai:spring-ai-bom:${springAiVersion}"
+    }
 }
 
 tasks.named('test') {
-	useJUnitPlatform()
+    useJUnitPlatform()
 }
 
 
 publishing {
-	publications {
-		mavenJava(MavenPublication) {
-			from components.java
-			artifact tasks.bootJar
-		}
-	}
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            artifact tasks.bootJar
+        }
+    }
 
-	repositories {
-		maven {
-			url = uri(
-					version.endsWith("SNAPSHOT") ?
-							"https://maven.ie23s.com/snapshots" :
-							"https://maven.ie23s.com/releases"
-			)
-			credentials {
-				username = System.getenv("reposiliteUsername") ?: ""
-				password = System.getenv("reposilitePassword") ?: ""
-			}
-		}
-	}
+    repositories {
+        if (channel.equalsIgnoreCase("RELEASE") || channel.equalsIgnoreCase("SNAPSHOT")) {
+            maven {
+                url = uri(channel.equalsIgnoreCase("SNAPSHOT")
+                        ? 'https://maven.ie23s.com/snapshots'
+                        : 'https://maven.ie23s.com/releases')
+                credentials {
+                    username = System.getenv('reposiliteUsername') ?: ''
+                    password = System.getenv('reposilitePassword') ?: ''
+                }
+            }
+        }
+    }
 }
