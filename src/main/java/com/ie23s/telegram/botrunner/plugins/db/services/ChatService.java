@@ -1,3 +1,4 @@
+// File: services/ChatService.java  (patch: attach chat params on get)
 package com.ie23s.telegram.botrunner.plugins.db.services;
 
 import com.ie23s.telegram.botrunner.plugins.db.entities.Chat;
@@ -11,13 +12,16 @@ import java.util.Objects;
 public class ChatService {
 
     private final ChatRepository repo;
+    private final ChatParamsService paramsService;
 
-    public ChatService(ChatRepository repo) {
+    public ChatService(ChatRepository repo, ChatParamsService paramsService) {
         this.repo = repo;
+        this.paramsService = paramsService;
     }
 
     public Mono<Chat> get(long chatId) {
-        return repo.findByChatId(chatId);
+        return repo.findByChatId(chatId)
+                .flatMap(paramsService::attach);
     }
 
     // Update without count increment (updates only non-null fields).

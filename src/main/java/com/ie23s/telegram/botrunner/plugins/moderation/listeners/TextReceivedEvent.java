@@ -2,7 +2,6 @@ package com.ie23s.telegram.botrunner.plugins.moderation.listeners;
 
 import com.ie23s.telegram.botrunner.events.TelegramTextMessageReceivedEvent;
 import com.ie23s.telegram.botrunner.plugins.db.entities.Chat;
-import com.ie23s.telegram.botrunner.plugins.openai.moderation.services.ModerationService;
 import com.ie23s.telegram.botrunner.plugins.openai.moderation.services.OpenAiAssistantModerationService;
 import com.ie23s.telegram.botrunner.services.LangService;
 import com.ie23s.telegram.botrunner.utils.MarkdownUtils;
@@ -17,14 +16,12 @@ import org.telegram.telegrambots.meta.generics.TelegramClient;
 
 @Component
 public class TextReceivedEvent {
-    private final ModerationService moderationService;
     private final OpenAiAssistantModerationService openAiAssistantModerationService;
     private final LangService langService;
     private final TelegramClient telegramClient;
     private final Logger log = LogManager.getLogger();
 
-    public TextReceivedEvent(ModerationService moderationService, OpenAiAssistantModerationService openAiAssistantModerationService, LangService langService, TelegramClient telegramClient) {
-        this.moderationService = moderationService;
+    public TextReceivedEvent(OpenAiAssistantModerationService openAiAssistantModerationService, LangService langService, TelegramClient telegramClient) {
         this.openAiAssistantModerationService = openAiAssistantModerationService;
         this.langService = langService;
         this.telegramClient = telegramClient;

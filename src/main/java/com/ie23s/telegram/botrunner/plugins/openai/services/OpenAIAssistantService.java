@@ -18,7 +18,7 @@ import java.util.Map;
  * <p>Config:
  * <ul>
  *   <li>{@code spring.ai.openai.api-key} or env {@code OPENAI_API_KEY} (required)</li>
- *   <li>{@code spring.ai.openai.base-url} (optional, defaults to https://api.openai.com/v1)</li>
+ *   <li>{@code spring.ai.openai.base-url} (optional, defaults to <a href="https://api.openai.com/v1">...</a>)</li>
  * </ul>
  */
 @Service
@@ -52,7 +52,8 @@ public class OpenAIAssistantService {
      * @param pollInterval run status polling interval
      * @return assistant text (raw, as returned by the assistant)
      */
-    public String runAndGetAssistantText(CreateThreadAndRunRequest req, Duration timeout, Duration pollInterval) {
+    public String runAndGetAssistantText(CreateThreadAndRunRequest req, Duration timeout, Duration pollInterval)
+            throws IllegalStateException {
         if (req == null || !StringUtils.hasText(req.assistant_id)) {
             throw new IllegalArgumentException("assistant_id is required.");
         }
@@ -69,7 +70,7 @@ public class OpenAIAssistantService {
                 .retrieve()
                 .body(RunObject.class);
 
-        if (run == null || !StringUtils.hasText(run.thread_id) || !StringUtils.hasText(run.id)) {
+        if (!StringUtils.hasText(run.thread_id) || !StringUtils.hasText(run.id)) {
             throw new IllegalStateException("OpenAI returned empty run/thread identifiers.");
         }
 
@@ -88,7 +89,8 @@ public class OpenAIAssistantService {
         return fetchAssistantTextFromMessages(run.thread_id, run.id);
     }
 
-    private RunObject waitForTerminalRun(String threadId, String runId, Duration timeout, Duration pollInterval) {
+    private RunObject waitForTerminalRun(String threadId, String runId, Duration timeout, Duration pollInterval)
+            throws IllegalStateException {
         long deadlineNanos = System.nanoTime() + timeout.toNanos();
 
         while (System.nanoTime() < deadlineNanos) {
@@ -97,7 +99,7 @@ public class OpenAIAssistantService {
                     .retrieve()
                     .body(RunObject.class);
 
-            if (r == null || !StringUtils.hasText(r.status)) {
+            if (!StringUtils.hasText(r.status)) {
                 throw new IllegalStateException("OpenAI returned empty run status.");
             }
 
@@ -134,7 +136,7 @@ public class OpenAIAssistantService {
                 .retrieve()
                 .body(MessageListResponse.class);
 
-        if (list == null || list.data == null || list.data.isEmpty()) {
+        if (list.data == null || list.data.isEmpty()) {
             throw new IllegalStateException("No messages returned for run_id=" + runId);
         }
 
@@ -157,7 +159,7 @@ public class OpenAIAssistantService {
             if (c == null || !"text".equals(c.type) || c.text == null || c.text.value == null) {
                 continue;
             }
-            if (sb.length() > 0) sb.append('\n');
+            if (!sb.isEmpty()) sb.append('\n');
             sb.append(c.text.value);
         }
         return sb.toString();

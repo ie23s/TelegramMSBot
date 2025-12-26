@@ -1,5 +1,3 @@
--- File: V20251225_01__split_users.sql
-
 CREATE TABLE `users` (
   `user_id` bigint(20) NOT NULL,
   `username` varchar(50) DEFAULT NULL,

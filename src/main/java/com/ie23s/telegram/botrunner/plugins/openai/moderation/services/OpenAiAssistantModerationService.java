@@ -20,7 +20,7 @@ import java.util.Map;
  * <ul>
  *   <li>{@code moderation.assistant_id} (required)</li>
  *   <li>{@code spring.ai.openai.api-key} or env {@code OPENAI_API_KEY} (required)</li>
- *   <li>{@code spring.ai.openai.base-url} (optional, defaults to https://api.openai.com/v1)</li>
+ *   <li>{@code spring.ai.openai.base-url} (optional, defaults to <a href="https://api.openai.com/v1">...</a>)</li>
  * </ul>
  */
 @Service
@@ -59,7 +59,7 @@ public class OpenAiAssistantModerationService {
      * @param userText plain user text
      * @return parsed assistant output
      */
-    public ProfanityCheckResult checkText(String userText) {
+    public ProfanityCheckResult checkText(String userText) throws IllegalStateException {
         if (!StringUtils.hasText(userText)) {
             return new ProfanityCheckResult(false, List.of());
         }

@@ -1,7 +1,7 @@
 package com.ie23s.telegram.botrunner.plugins.openai.moderation.services;
 
 import com.ie23s.telegram.botrunner.plugins.moderation.api.OpenAiModerationResponse;
-import com.ie23s.telegram.botrunner.plugins.moderation.client.OpenAiModerationClient;
+import com.ie23s.telegram.botrunner.plugins.openai.moderation.client.OpenAiModerationClient;
 import com.ie23s.telegram.botrunner.plugins.openai.moderation.model.ModerationImageInput;
 import com.ie23s.telegram.botrunner.plugins.openai.moderation.model.ModerationTextInput;
 import com.ie23s.telegram.botrunner.plugins.openai.moderation.model.ModerationTextWithImageInput;

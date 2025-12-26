@@ -1,4 +1,4 @@
-package com.ie23s.telegram.botrunner.plugins.moderation.client;
+package com.ie23s.telegram.botrunner.plugins.openai.moderation.client;
 
 import com.ie23s.telegram.botrunner.plugins.moderation.api.OpenAiModerationRequest;
 import com.ie23s.telegram.botrunner.plugins.moderation.api.OpenAiModerationResponse;
